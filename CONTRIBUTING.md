@@ -19,11 +19,14 @@ python scripts/build_readme.py --check  # what CI runs (data checks + README fre
    the main sections.
 2. **Related looped models** (looped/recurrent-depth language models, equilibrium models) are
    listed when they bear on an RRM design question: state, supervision, exploration/selection,
-   depth/stability/stopping, scaling, or compression. Broader looped-transformer catalogs are linked
-   in the surveys section.
+   depth/stability/stopping, scaling, or compression. Work aimed at decoding latency or serving
+   throughput (speculative decoding, parallel loop scheduling, depth batching) is not listed. The
+   surveys section links broader looped-transformer catalogs and lists surveys and perspectives whose
+   main subject is RRMs, looped or latent reasoning, small reasoning models, or ARC-style benchmarks.
 3. **Boundary** entries (text-candidate iteration with a standard pretrained LLM, agent loops,
    harness engineering, recursive self-improvement) are kept short and are never described as TRM
-   descendants.
+   descendants. Agent-infrastructure studies (handover policies, memory-store reliability,
+   LLM-as-a-judge evaluation of trajectories) are not listed.
 4. Every entry needs a primary link (arXiv, OpenReview, proceedings, or official page). Social posts
    and generated summaries are not sources.
 5. Venue/status must come from a primary record. Use `U` for submissions under review (e.g. ICLR

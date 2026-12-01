@@ -253,31 +253,6 @@
     openreview: https://openreview.net/forum?id=KuM2k2fB0C
   tldr: Adds a small loop-boundary MLP trained to predict same-position hidden states of previous loops to Parallel
     Loop Transformers, restoring monotonic per-loop gains while keeping decode-time parallelism.
-- id: openreview-hFzQqcftGJ
-  title: Useful Memories Become Faulty When Continuously Updated by LLMs
-  date: '2026-09-30'
-  venue: NeurIPS 2026 Workshop (CL4FMAgents)
-  status: W
-  section: boundary
-  links:
-    openreview: https://openreview.net/forum?id=hFzQqcftGJ
-  tldr: Shows LLM agents' continuously updated textual memory abstractions become faulty and harmful over time,
-    attributing failures to iterative consolidation and recommending episodic, selectively gated abstraction.
-  versions:
-  - label: NeurIPS 2026 Workshop (TTCL) version
-    url: https://openreview.net/forum?id=3At4mC6e4c
-  - label: IAEval 2026 version
-    url: https://openreview.net/forum?id=0CIAe2EV2x
-- id: openreview-7HBFahIr6g
-  title: Semantic Density Does Not Predict Agent-Memory Collapse
-  date: '2026-10-01'
-  venue: NeurIPS 2026 Workshop (PALM)
-  status: W
-  section: boundary
-  links:
-    openreview: https://openreview.net/forum?id=7HBFahIr6g
-  tldr: Preregistered test finding memory-store geometry statistics fail to warn of accuracy decline in LLM agents
-    with persistent memory across six environments including ARC-AGI.
 - id: '2610.01153'
   title: 'Looping Beyond Twice: A Scalable Recipe for Looped Mixture-of-Experts'
   date: '2026-10-01'
@@ -751,18 +726,6 @@
   tldr: 'LARM: depth-conditioned looped ASR encoder with sparse CTC checkpoints, supervision-clock embeddings, FiLM
     depth conditioning and soft-posterior feedback, allowing anytime stopping.'
   short: LARM
-- id: '2609.23033'
-  title: 'WaveFront Decoding: Parallelized Self-Speculative Decoding for Looped Language Models'
-  date: '2026-09-19'
-  venue: ICLR 2027 (under review)
-  status: U
-  section: looped
-  links:
-    paper: https://arxiv.org/abs/2609.23033
-    openreview: https://openreview.net/forum?id=RIXrEpabOM
-  tldr: Proposes Wavefront Decoding, training-free self-speculative decoding for looped LMs using shallow-recurrence
-    drafts and batched mixed-depth states, plus cross-recurrence KV sharing.
-  short: WFD
 - id: openreview-oU4IJuA1Kc
   title: 'Continual-ARC: Measuring Skill Acquisition over a Working Lifetime'
   date: '2026-10-03'
@@ -827,17 +790,6 @@
   tldr: LRFeed feeds back latent-state evolution to guide subsequent computation in a single-state TRM variant,
     strengthening long-horizon reasoning beyond the training horizon with less compute.
   short: LRFeed
-- id: openreview-D1tgJZlgAI
-  title: Recursive LLM-as-a-Judge for Long-Horizon Web-Agent Trajectories
-  date: '2026-10-03'
-  venue: ICLR 2027 (under review)
-  status: U
-  section: boundary
-  links:
-    openreview: https://openreview.net/forum?id=D1tgJZlgAI
-  tldr: 'RecursiveWebJudge: an LLM-as-judge that partitions long web-agent trajectories into windows with adaptive
-    evidence acquisition, stopping, and rubric-specific aggregation.'
-  short: RecursiveWebJudge
 - id: openreview-D3RjQ1gZX0
   title: '$\lambda$-RLM: Statically Restricted Control for Recursive Long-Context Reasoning'
   date: '2026-10-03'
@@ -1122,16 +1074,6 @@
     paper: https://arxiv.org/abs/2610.18649
   tldr: Applies recursive-transformer procedures (deep supervision, truncated recursion, adaptive halting, deduction
     lattices) to message-passing networks; a 16k-parameter model exceeds 99% on Sudoku-Extreme.
-- id: openreview-rBf29ZC7f7
-  title: Replace or Repair? Isolating Handover Value in Stalled Agents
-  date: '2026-10-03'
-  venue: ICLR 2027 (under review)
-  status: U
-  section: boundary
-  links:
-    openreview: https://openreview.net/forum?id=rBf29ZC7f7
-  tldr: Factorial study isolating replacement versus advice and context repair for stalled long-horizon agents,
-    then a budget-aware manager evaluated on Craftax, FLE, SWE-bench Pro, ARC-AGI-3.
 - id: openreview-l06ZB2czBv
   title: 'RTSM: Adapting Recursive Models to Multivariate Time-Series Classification'
   date: '2026-10-03'
@@ -1341,17 +1283,6 @@
     openreview: https://openreview.net/forum?id=vJgG20sjea
   tldr: Shows gradient pooling across repeated uses of a shared block produces looped transformers' staircase solutions
     on directed permutation traversal; training on one iteration's gradient prevents it.
-- id: openreview-RqYZS5HaYn
-  title: 'LoopAhead: Parallelling Recurrent Depth In Looped Transformers'
-  date: '2026-10-03'
-  venue: ICLR 2027 submission (desk rejected)
-  status: P
-  section: looped
-  links:
-    openreview: https://openreview.net/forum?id=RqYZS5HaYn
-  tldr: LoopAhead runs multiple loop depths in parallel for the same prefix, using a predictor to start later loops
-    early and a corrector to refine them, cutting looped-transformer decoding latency.
-  short: LoopAhead
 - id: '2609.21032'
   title: Scaling Discovery through Test-Time Communication
   date: '2026-09-17'
@@ -1572,18 +1503,6 @@
   tldr: Proposes Spherical Fixed-Point Reasoners, running damped fixed-point looping with geodesic injection, damping
     and halting on the nGPT hypersphere, with existence and convergence proofs.
   short: SFPRM
-- id: '2609.17184'
-  title: 'LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers'
-  date: '2026-09-15'
-  venue: NeurIPS 2026 Workshop (ODI)
-  status: W
-  section: looped
-  links:
-    paper: https://arxiv.org/abs/2609.17184
-    openreview: https://openreview.net/forum?id=u1R10tk7hW
-  tldr: Proposes LoopSpec, training-free pipelined self-speculative decoding for looped Transformers that drafts
-    tokens from early recurrent states, with closed-form optimal proposal depths.
-  short: LoopSpec
 - id: '2609.16665'
   title: 'Right Direction, Wrong Step: Geometric Analysis of Finite-Step Failure in Looped Transformers'
   date: '2026-09-15'
@@ -1877,16 +1796,6 @@
     paper: https://arxiv.org/abs/2608.26556
   tldr: Shows identically trained looped transformers realize distinct dynamical phases (saddle-node fold vs Neimark-Sacker)
     set by initialization, and that the phase governs test-time compute scaling.
-- id: openreview-QFz6hXZIbF
-  title: The Co-evolution Cycle of AI and Science
-  date: '2026-09-30'
-  venue: WiML @ NeurIPS 2026 submission (not accepted)
-  status: P
-  section: surveys
-  links:
-    openreview: https://openreview.net/forum?id=QFz6hXZIbF
-  tldr: Position paper arguing next-token prediction lacks simulation, memory and feedback; surveys test-time inference,
-    recursion, neuro-symbolic hybrids, evolutionary loops and agentic memory.
 - id: '2608.24735'
   title: 'Meta$^n$: Recursive Self-Improvement through Emergent Depth'
   date: '2026-08-25'
@@ -2076,18 +1985,6 @@
   tldr: BDH-CQ combines in-context learning, where demonstrations update recurrent memory, with iterative latent
     reasoning, analysed through controlled ARC-like interventions.
   short: BDH-CQ
-- id: '2608.09444'
-  title: Depth-adaptive Inference of Looped Language Models via Continuous Depth Batching
-  date: '2026-08-10'
-  venue: ICLR 2027 (under review)
-  status: U
-  section: looped
-  links:
-    paper: https://arxiv.org/abs/2608.09444
-    openreview: https://openreview.net/forum?id=Mqc049lbCI
-  tldr: Introduces continuous depth batching for depth-adaptive looped LMs, re-forming batches between loop steps
-    with looped KV caching and exit prediction; evaluated on Ouro 1.4B and Huginn 3.5B.
-  short: CDB
 - id: '2608.08113'
   title: 'Think Deep, Speak Once: Relit, A Recursive Latent Implicit Transformer Framework'
   date: '2026-03-02'
