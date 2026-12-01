@@ -954,6 +954,22 @@ papers:
     basis: "the W status rests on the LLA @ COLM 2026 record (venue 'LLA 2026 Poster', venue id colmweb.org/COLM/2026/Workshop/LLA, OpenReview record retrieved 2026-10-13), so the OpenReview link now names it; the previously linked ICLR 2027 submission has the same title and abstract as arXiv v4 (which only rounds 10.9% to 11% and adds a code URL) and is listed as a version"
     checked: "2026-11-16, AI-assisted source check"
 
+  - id: "openreview-oJ6wTTe7zz"
+    set: {section: "looped", app: null}
+    source: "https://openreview.net/forum?id=oJ6wTTe7zz"
+    basis: "abstract: truncated backpropagation in a generic normalized hierarchical loop with m low-level iterations, verified on looped-Transformer checkpoints; HRM, TRM and URM are not studied, so a related looped model (supervision question), not an application"
+    checked: "2026-12-01, AI-assisted source check"
+  - id: "2601.10679"
+    set: {venue: "NeurIPS 2026", status: "V", links: {openreview: "https://openreview.net/forum?id=GL0HgZuYCW"}, tldr: "Mechanistic HRM study: fails trivial puzzles via fixed-point violation, shows grokking-like steps and multiple fixed points; Augmented HRM scales guesses via augmentation, perturbation, bootstrapping. Published at NeurIPS 2026 as 'Does Every Reasoning Step Count? A Mechanistic Analysis of Hierarchical Reasoning Models'."}
+    source: "https://openreview.net/forum?id=GL0HgZuYCW"
+    basis: "OpenReview record: venue 'NeurIPS 2026 poster', venue id NeurIPS.cc/2026/Conference, public 2026-11-18; same authors (Zirui Ren, Ziming Liu) and the arXiv abstract, including Augmented HRM's 55.0 to 96.9 on Sudoku-Extreme; the conference version is retitled"
+    checked: "2026-12-01, AI-assisted source check"
+  - id: "openreview-FScvogJslA"
+    set: {tldr: "Proposes USRL, a 7M-parameter loop in which an Understanding Module refines rule representations and a Solving Module refines a draft solution, with consistency-based adaptive halting; like TRM, it trains on the evaluation tasks' demonstration pairs."}
+    source: "https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_Human-like_Abstract_Visual_Reasoning_via_Understanding_and_Solving_Reasoning_Loop_CVPR_2026_paper.pdf"
+    basis: "Supplementary A.1: 'we use training set and examples of evaluation set to construct the initial training set' (800 base samples augmented up to 1000x, plus 160 ConceptARC tasks), following TRM's data configuration"
+    checked: "2026-12-01, AI-assisted source check"
+
 merges:
   - alias: "openreview-Vxu6kcIjwV"
     into: "2605.19376"
@@ -1026,10 +1042,10 @@ merges:
 
 results:
   - match: {source_short: "2601.19085", benchmark: "Sudoku-Extreme"}
-    set: {system: "WTA (train K=4)", protocol: "single trajectory", note: "K=4 competing hypotheses during training only; one chain at inference, no test-time augmentation; mean of 4 seeds"}
+    set: {system: "WTA (train K=4)", protocol: "single trajectory", params: "7M", note: "K=4 competing hypotheses during training only; one chain at inference, no test-time augmentation; mean of 4 seeds on a random 38,400-puzzle test subset"}
     source: "https://arxiv.org/abs/2601.19085"
-    basis: "Sec. 3.3: 'During training, we run K=4 parallel hypotheses; at inference, we run just one'; Table 1 and Sec. 5.2: 96.9 +/- 0.6% single-pass puzzle accuracy without test-time augmentation"
-    checked: "2026-11-15, AI-assisted source check"
+    basis: "Sec. 3.3: 'During training, we run K=4 parallel hypotheses; at inference, we run just one'; Table 1 and Sec. 5.2: 96.9 +/- 0.6% single-pass puzzle accuracy without test-time augmentation; p.5: random 38,400-puzzle subset of the 422,786 test puzzles, 7M-parameter 2-layer MLP-Mixer (added 2026-12-01)"
+    checked: "2026-11-15 and 2026-12-01, AI-assisted source check"
   - match: {source_short: "2605.08605", benchmark: "Sudoku-Extreme"}
     set: {value: "100"}
     source: "https://arxiv.org/abs/2605.08605"
@@ -1135,3 +1151,59 @@ results:
     source: "https://arxiv.org/abs/2608.01534"
     basis: "Setup and Table 2: 27B (12M trainable)"
     checked: "2026-11-15, AI-assisted source check"
+  - match: {source_short: "openreview:FScvogJslA", benchmark: "ARC-AGI-1"}
+    set: {metric: "pass@2 (%)", note: "2 answers per task; 47.2 at a fixed inference step, 47.0 with adaptive halting; training data include the evaluation tasks' demonstration pairs"}
+    source: "https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_Human-like_Abstract_Visual_Reasoning_via_Understanding_and_Solving_Reasoning_Loop_CVPR_2026_paper.pdf"
+    basis: "Sec. 4.1: 'We generate 2 answers for each problem (pass@2)'; ablation text: 47.2% 'when measured using a fixed inference step', adaptive halting 47.0%; Supplementary A.1 for the training data"
+    checked: "2026-12-01, AI-assisted source check"
+  - match: {source_short: "2605.21488", benchmark: "Sudoku-Extreme"}
+    set: {note: "128 stochastic restarts x 64 outer iterations (8,192 function evaluations per puzzle; trained up to 16) on the full 422,786-puzzle test split; best checkpoint observed during training; one trajectory at depth 16 gives 86.4"}
+    source: "https://arxiv.org/abs/2605.21488"
+    basis: "Tab. 16 p.22 (full evaluation split), p.26 (8,192 function evaluations), p.24 (best checkpoint observed during training), p.8 (86.4 at D=16, B=1); checked against the lead-verified reading note"
+    checked: "2026-12-01, AI-assisted source check"
+  - match: {source_short: "2605.19943", benchmark: "Sudoku-Extreme"}
+    set: {note: "best-Q@K: the rollout with the highest Q logit among K=100 noisy rollouts of 64 supervision steps (6,400 per puzzle) on a TRM-MLP checkpoint, without retraining; oracle pass@K 99.06; mean of three seeds; test-set size not restated"}
+    source: "https://arxiv.org/abs/2605.19943"
+    basis: "pp. 6-8 and Table 3: K=100, D=64, sigma=0.3, inference only; oracle pass@K 99.06 (p.7); metrics averaged over three seeds (p.6); the test-set size is not restated"
+    checked: "2026-12-01, AI-assisted source check"
+  - match: {source_short: "2606.29150", benchmark: "Sudoku-Extreme"}
+    set: {params: "7M", note: "peak: best sampler and NFE chosen on validation; fixed 1,000-puzzle subset of the test split; three-seed mean 99.2 +/- 0.3"}
+    source: "https://arxiv.org/abs/2606.29150"
+    basis: "p.12 ('peak' = best sampler and NFE chosen on validation), p.5 (fixed 1,000-puzzle test subset), Tab. 2 (three-seed mean 99.2 +/- 0.3), Tab. 3 (7M parameters)"
+    checked: "2026-12-01, AI-assisted source check"
+  - match: {source_short: "2605.08605", benchmark: "Sudoku-Extreme"}
+    set: {note: "stochastic search: 64 chains per puzzle, round budget 1,000, a random symmetry at every step; accuracy and soundness both 100; test-set size not stated"}
+    source: "https://arxiv.org/abs/2605.08605"
+    basis: "p.18 (64 chains per puzzle, 8 puzzles per batch, round budget 1,000, random symmetry at every step), p.7 (soundness / accuracy 100 / 100), test-set size not stated"
+    checked: "2026-12-01, AI-assisted source check"
+  - match: {source_short: "2609.01449", benchmark: "Sudoku-Extreme"}
+    set: {note: "one stochastic rollout of K=10,000 steps at constant maximal corruption, no candidate selection; inference noise level read off the test curves; Sudoku training-set size not stated (the data section lists about 3.83M puzzles); test-set size not stated"}
+    source: "https://arxiv.org/abs/2609.01449"
+    basis: "p.4 and Fig. 2 (K=10,000, single rollout, noise level from the test curves), p.8 (about 3.83M training puzzles listed; headline training-set size not stated)"
+    checked: "2026-12-01, AI-assisted source check"
+  - match: {source_short: "2605.19376", benchmark: "Sudoku-Extreme"}
+    set: {params: "10M", note: "20 samples, majority vote, 16 iterations, mean of 3 seeds; 8.48 TFLOPs per puzzle, against TRM run to 320 iterations at 8.19 TFLOPs and 92.1"}
+    source: "https://arxiv.org/abs/2605.19376"
+    basis: "Tab. 10 and 12, p.24 (8.48 vs 8.19 TFLOPs; TRM at 320 iterations 92.1), p.7 (3 seeds), Tab. 8 p.23 (10M parameters)"
+    checked: "2026-12-01, AI-assisted source check"
+  - match: {source_short: "2506.21734", benchmark: "ARC-AGI-1"}
+    set: {note: "public evaluation set; ARC Prize's verification on the 100-task semi-private set: 32%"}
+    source: "https://arcprize.org/blog/hrm-analysis"
+    basis: "ARC Prize HRM analysis: 'ARC-AGI-1 (100 Tasks) Score: 32%' on the Semi-Private set; HRM's claimed public evaluation score was 41%"
+    checked: "2026-12-01, AI-assisted source check"
+  - match: {source_short: "2506.21734", benchmark: "ARC-AGI-2"}
+    set: {note: "public evaluation set; ARC Prize's verification on the semi-private set: 2%"}
+    source: "https://arcprize.org/blog/hrm-analysis"
+    basis: "ARC Prize HRM analysis: 'ARC-AGI-2: 2%' on the Semi-Private set"
+    checked: "2026-12-01, AI-assisted source check"
+  - match: {source_short: "2510.04871", benchmark: "ARC-AGI-1"}
+    set: {note: "1,000 augmented views with voting; on the ARC Prize verification checkpoint, Roye-Azar et al. (2512.11847) report 40.00 pass@1 with the vote, 29.25 with one canonical view, and 0.00 with a blank or random puzzle ID"}
+    source: "https://arxiv.org/abs/2512.11847"
+    basis: "Tab. 1 (vote over 1,000 augmented copies 40.00 pass@1; single canonical input 29.25), Tab. 2 (blank or random puzzle ID 0.00); checked against the lead-verified reading note"
+    checked: "2026-12-01, AI-assisted source check"
+
+removals:
+  - id: "openreview-JDJAKYF10o"
+    source: "https://aclanthology.org/2025.emnlp-main.1208/"
+    basis: "outside the inclusion rules in CONTRIBUTING.md"
+    checked: "2026-12-01, AI-assisted screen of the abstract"

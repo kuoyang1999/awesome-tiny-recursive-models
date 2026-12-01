@@ -285,18 +285,20 @@
     ICLR 2027 record C1HGhWNaYZ lists the same three authors and title (lightly revised abstract) and became public
     on 2026-10-03 (odate), before arXiv v1 (2026-10-16)'
 - id: '2610.24135'
-  title: 'Inside the Loop: A Mechanistic Study of Weight-Tied Transformers on Depth-Bound Algorithmic Tasks'
+  title: 'Inside the Loop: A Mechanistic Study of Looped Transformers on Permutation Traversal'
   date: '2026-10-16'
-  venue: arXiv
-  status: P
+  venue: NeurIPS 2026
+  status: V
   section: looped
   links:
     paper: https://arxiv.org/abs/2610.24135
+    openreview: https://openreview.net/forum?id=h8PkVhb8VI
     code: https://github.com/magnus-sesodia/insidetheloop
   tldr: 'Mechanistic study on directed permutation traversal: a weight-tied 4-layer block looped 8 times solves
     the task in every seed where an identically trained untied stack of equal depth does not, advancing hops gradually
     across iterations (weight tying vs depth).'
-  checked: 2026-11-15, AI-assisted screen of the abstract
+  checked: 2026-11-15, AI-assisted screen of the abstract; 2026-12-01, retitled arXiv v2 and NeurIPS 2026 poster record
+    h8PkVhb8VI (venue id NeurIPS.cc/2026/Conference) with the same title and authors
 - id: '2610.25998'
   title: Internalizing Chain-of-thought into Looped Transformers
   date: '2026-10-19'
@@ -482,18 +484,6 @@
     prediction, provably bounding state norms under assumptions; lower perplexity and more robust to depth changes
     at no extra parameters (stability).
   short: RLT
-  checked: 2026-11-15, AI-assisted screen of the abstract
-- id: openreview-VMseebPhOg
-  title: 'Looped Transformers: Architectures, Training, Inference, and Evidence'
-  date: '2026-10-13'
-  venue: ACL ARR 2026 October (under review)
-  status: U
-  section: surveys
-  links:
-    openreview: https://openreview.net/forum?id=VMseebPhOg
-  tldr: Survey of looped (recurrent-depth) Transformers for language modeling along architecture, training and inference;
-    separates constructive capability from learning guarantees and offers a diagnostic guide to depth sweeps, output
-    selection and cost accounting.
   checked: 2026-11-15, AI-assisted screen of the abstract
 - id: openreview-rb40gfDDaW
   title: 'LoopChem: Addressing Representation Alignment and Derivation-State Decay across Loops in Molecular String
@@ -942,3 +932,555 @@
     image classification and masked image modeling with fewer parameters (operator from energy).'
   checked: '2026-11-16, AI-assisted screen of the abstract; ICLR 2026 poster record FinhjyDgYA (venue id
     ICLR.cc/2026/Conference) lists the same authors; the knowledge base held only a DBLP mirror of the arXiv paper'
+- id: '2611.23677'
+  title: Simpler Tiny Recursive Models
+  short: STRM
+  date: '2026-11-18'
+  venue: arXiv
+  status: P
+  section: architecture
+  links:
+    paper: https://arxiv.org/abs/2611.23677
+  tldr: STRM replaces TRM's two states and nested loops with one state and a uniform update, using exponential moving
+    state updates with jittered rates and a readout from slow channels; with TRM's data, parameters and compute
+    it gains 3.8 points on Sudoku-Extreme and 8.4 on PPBench, matches Maze-Hard, and exceeds published TRM ARC-AGI-1/2
+    by 5.4/0.5 points.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.22737'
+  title: 'Proximal Targets: Training Looped Refiners on Problems with Many Correct Answers'
+  date: '2026-11-17'
+  venue: arXiv
+  status: P
+  section: training
+  links:
+    paper: https://arxiv.org/abs/2611.22737
+  tldr: 'Proves that deep supervision toward one stored answer sets a loss floor on puzzles with many solutions,
+    and trains each pass of an HRM/TRM-style looped refiner toward the correct answer nearest its input; a 1.7M
+    network then solves 98.8% of multi-solution Sudoku (standard target: 2.5%) and generalizes 3-colouring from
+    50- to 200-node graphs.'
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.28774'
+  title: 'R2WM: Recursive Reasoning Wireless Model for Long-Horizon mmWave Beam Prediction'
+  short: R2WM
+  date: '2026-11-21'
+  venue: arXiv
+  status: P
+  section: applications
+  app: science
+  links:
+    paper: https://arxiv.org/abs/2611.28774
+  tldr: R2WM repeatedly updates coupled latent and prediction states with one shared causal-attention backbone to
+    predict future mmWave beams; in DeepMIMO it reaches a normalized beamforming gain of 0.9597 against 0.8629 for
+    a prompt-as-prefix LLM, with 99.1% fewer parameters.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.28575'
+  title: 'LoopSight: Looped Vision Transformers with Gated Prediction Memory'
+  short: LoopSight
+  date: '2026-11-21'
+  venue: arXiv
+  status: P
+  section: architecture
+  links:
+    paper: https://arxiv.org/abs/2611.28575
+  tldr: LoopSight keeps a gated prediction memory separate from a looped ViT core's evolving state and trains readouts
+    at loop counts sampled from a truncated Gaussian; LoopSight-Small reaches 67.4% pass@2 on ARC-AGI-1, 6.6 points
+    above LoopViT-Small at comparable parameters and FLOPs.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2510.08222'
+  title: 'Selection, Reflection and Self-Refinement: Revisit Reasoning Tasks via a Causal Lens'
+  short: SR²
+  date: '2025-10-09'
+  venue: ICLR 2026
+  status: V
+  section: architecture
+  links:
+    paper: https://arxiv.org/abs/2510.08222
+    openreview: https://openreview.net/forum?id=0X5moS8KSm
+  tldr: SR² casts reasoning as a selection mechanism over densely dependent latent variables and feeds the estimated
+    latents back through reflective representation learning, dependency self-refinement and periodic intermediate
+    alignment; it reports over 10% gains with 8x fewer parameters than recent methods on Sudoku and Maze.
+  checked: 2026-12-01, AI-assisted screen of the abstract; ICLR 2026 poster record 0X5moS8KSm (venue id ICLR.cc/2026/Conference)
+    lists the same title and authors
+- id: '2609.04963'
+  title: Fractal basins trap latent reasoning
+  date: '2026-09-04'
+  venue: arXiv
+  status: P
+  section: analysis
+  links:
+    paper: https://arxiv.org/abs/2609.04963
+  tldr: Shows that recurrent-depth reasoners iterated on Sudoku, mazes, Countdown and ARC-AGI-1 (EqR, FPRM, Parcae,
+    TRM) behave as dynamical systems with transient chaos and fractal basins whose fractality grows with task difficulty,
+    lingering near saddle points that correspond to nearly correct solutions.
+  checked: '2026-12-01, AI-assisted screen of the abstract and the arXiv HTML (models probed: Equilibrium Reasoners,
+    Fixed-Point Reasoning Models, Parcae, Tiny Recursive Model)'
+- id: doi-10.1109-dcoss-iot69657.2026.00051
+  title: Intent Reasoning from User Locale Data using Tiny Recursive Models
+  date: 2026-06
+  venue: DCOSS-IoT 2026 (poster)
+  status: V
+  section: applications
+  app: other
+  links:
+    paper: https://doi.org/10.1109/dcoss-iot69657.2026.00051
+  tldr: Poster applying tiny recursive models (TRM) to intent reasoning from user locale data.
+  checked: 2026-12-01, AI-assisted check of the title and Crossref record (proceedings of the 22nd DCOSS-IoT, June
+    2026); the IEEE Xplore page did not load for automated access, so the entry rests on the title
+- id: doi-10.1109-cros69211.2026.11565785
+  title: A Tiny Recursive Multi-Head Model for Semantic Traffic Sign Recognition in Autonomous Robotics
+  date: '2026-04-27'
+  venue: CROS 2026 (Brazilian Conference on Robotics)
+  status: V
+  section: applications
+  app: vision
+  links:
+    paper: https://doi.org/10.1109/cros69211.2026.11565785
+  tldr: Applies a tiny recursive multi-head model to semantic traffic-sign recognition for autonomous robots.
+  checked: 2026-12-01, AI-assisted check of the title and Crossref record (2026 Brazilian Conference on Robotics,
+    27 April 2026); the IEEE Xplore page did not load for automated access, so the entry rests on the title
+- id: doi-10.36774-jusiti.v14i2.2046
+  title: Implementasi Konsep Tiny Recursion Model Pada Kasus Klasifikasi
+  date: '2025-10-29'
+  venue: e-Jurnal JUSITI
+  status: V
+  section: applications
+  app: tabular
+  links:
+    paper: https://doi.org/10.36774/jusiti.v14i2.2046
+  tldr: (Indonesian) Implements TRM in Keras as one two-layer shared-weight network that refines its prediction
+    over 10 recursion steps for tabular classification, reaching up to 97% (Iris), 94% (Breast Cancer) and 78% (Diabetes)
+    test accuracy with a few thousand parameters.
+  checked: 2026-12-01, AI-assisted screen of the abstract (Crossref)
+- id: '2502.15794'
+  title: Self-Supervised Transformers as Iterative Solution Improvers for Constraint Satisfaction
+  short: ConsFormer
+  date: '2025-02-18'
+  venue: ICML 2025
+  status: V
+  section: foundations
+  links:
+    paper: https://arxiv.org/abs/2502.15794
+    openreview: https://openreview.net/forum?id=IQN6ID0snT
+  tldr: ConsFormer trains a Transformer with differentiable constraint relaxations, without solutions or rewards,
+    to improve a random assignment by one step, then applies it repeatedly at test time, solving harder out-of-distribution
+    Sudoku, graph-colouring, nurse-rostering and MAXCUT instances through additional iterations.
+  checked: 2026-12-01, AI-assisted screen of the abstract; ICML 2025 poster record IQN6ID0snT (venue id ICML.cc/2025/Conference)
+- id: '2606.09357'
+  title: 'Rethinking Depth: A study of the Recursive-Transformer for Speech Recognition'
+  date: '2026-06-08'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2606.09357
+  tldr: Experimental study of Recursive-Transformers (repeatedly applied shared layers) as ASR encoders, varying
+    recursion depth and where the recurrence sits; recurrence in the latent space with few loops matches the baseline
+    with 66% fewer parameters.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2508.08298'
+  title: Channel-Wise MLPs Improve the Generalization of Recurrent Convolutional Networks
+  short: DAMP
+  date: '2025-08-06'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2508.08298
+  tldr: On Re-ARC, a depth-aware recurrent convolutional network with gated channel-mixing MLPs (DAMP) generalizes
+    better in and out of distribution than the plain recurrent convolution (DARC) under exact-match grading.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2605.20922'
+  title: Winfree Oscillatory Neural Network
+  short: WONN
+  date: '2026-05-20'
+  venue: NeurIPS 2026
+  status: V
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2605.20922
+    openreview: https://openreview.net/forum?id=iFWR7mI8Q0
+    project: https://jiawen-dai.github.io/WONN_Project_Page/
+  tldr: WONN evolves representations on a torus under generalized Winfree oscillator dynamics with fixed or learned
+    interactions; it scales to ImageNet-1K and reaches 80.1% on Maze-Hard with about 1% of the parameters of prior
+    state-of-the-art models (also Sudoku).
+  checked: 2026-12-01, AI-assisted screen of the abstract; NeurIPS 2026 OpenReview record iFWR7mI8Q0 (venue id NeurIPS.cc/2026/Conference)
+    lists the same title and authors
+- id: '2604.15259'
+  title: Stability and Generalization in Looped Transformers
+  date: '2026-04-16'
+  venue: NeurIPS 2026
+  status: V
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2604.15259
+    openreview: https://openreview.net/forum?id=Gs9Aw1utOC
+  tldr: 'Fixed-point framework (local attractivity, input dependence, geometry) for looped networks: without recall
+    they have countably many fixed points and weak input dependence, while recall with outer normalization gives
+    attractive, input-smooth fixed points with stable backpropagation; small looped Transformers on chess, Sudoku
+    and prefix sums follow the predictions.'
+  checked: 2026-12-01, AI-assisted screen of the abstract; NeurIPS 2026 OpenReview record Gs9Aw1utOC (venue id NeurIPS.cc/2026/Conference)
+    lists the same title and authors
+- id: '2606.00605'
+  title: Looped Transformers with Layer Normalization Provably Learn the Power Method
+  date: '2026-05-30'
+  venue: NeurIPS 2026
+  status: V
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2606.00605
+    openreview: https://openreview.net/forum?id=oFm9j93SjQ
+  tldr: Proves that a looped linear Transformer with layer normalization, trained by gradient descent on principal-component
+    prediction, converges to the power method with one iteration per attention layer, while the version without
+    normalization cannot learn it exactly.
+  checked: 2026-12-01, AI-assisted screen of the abstract; NeurIPS 2026 OpenReview record oFm9j93SjQ (venue id NeurIPS.cc/2026/Conference)
+    lists the same title and authors
+- id: '2611.40535'
+  title: Closing the Loop with Fixed-Point Self-Attention
+  short: FPSA
+  date: '2026-11-18'
+  venue: NeurIPS 2026
+  status: V
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.40535
+    openreview: https://openreview.net/forum?id=IH0NcTKzaZ
+  tldr: Fixed-Point Self-Attention iterates queries and keys inside one attention layer (values fixed) until the
+    state approximately stabilizes, adding no parameters; easy inputs settle in 2-3 iterations, and at about 1.6x
+    GFLOPs it improves size-matched encoder baselines on GLUE and SQuAD and transfers to 7B decoders.
+  checked: 2026-12-01, AI-assisted screen of the abstract; NeurIPS 2026 OpenReview record IH0NcTKzaZ (venue id NeurIPS.cc/2026/Conference)
+    lists the same title and authors; date is the OpenReview public date, which precedes arXiv v1 (2026-11-30)
+- id: '2611.22426'
+  title: 'InfuseLoop: Cross-Trajectory Latent Injection for Scalable Parallel Looped Transformers'
+  short: InfuseLoop
+  date: '2026-11-17'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.22426
+  tldr: Parallel looped Transformers pass only the preceding in-trajectory state across loops; InfuseLoop injects
+    causally available hidden states from other trajectories through attention residuals, removing training-loss
+    spikes and lowering perplexity by 3.4-17.1% against vanilla parallel loops at eight loops, for 0.3% extra decoding
+    time.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.21921'
+  title: Latent Fact Composition under Next-Token Training
+  short: Baton
+  date: '2026-11-16'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.21921
+  tldr: On synthetic two-hop questions whose bridge entity never appears in two-hop training, looped and standard
+    Transformers fail; Baton looped Transformers pass the bridge entity to the second loop as a token embedding
+    and succeed when trained on answers only, while next-token training makes their accuracy rise and then decline.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.27610'
+  title: Circular Predictive Coding Unlocks Effective Depth
+  date: '2026-11-20'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.27610
+  tldr: Circular predictive-coding networks take their depth from energy minimization, which approximates a deep
+    equilibrium model's fixed-point iteration; they match predictive-coding ResNets with fewer parameters, reach
+    99.3% on Sudoku-hard with nested energy-minimization loops, and train a circular Transformer on TinyStories
+    and WikiText-103.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.29704'
+  title: 'Loop-Count Schedules in Looped Transformers: An Empirical Study'
+  date: '2026-11-22'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.29704
+  tldr: In 46M-110M looped LMs with learned residual gates, the lower bound of the sampled training loop count decides
+    whether extra passes act as full layers (every step loops at least twice) or small corrections (R=1 included);
+    R sampled from {2,3,4} is best and loses only 0.038 nats at twice its trained depth.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.29180'
+  title: 'loopxDINO: Dense Visual Prediction via Iterative Latent Reasoning'
+  short: loopxDINO
+  date: '2026-11-22'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.29180
+    code: https://github.com/loopxDINO/loopxDINO
+  tldr: Replaces a deep segmentation decoder with a weight-tied looped cross-attention decoder (7.96M core) over
+    frozen DINOv2 features, stabilized by step-conditioned adaLN and residual damping and halted by ACT; at T=2
+    it beats a 6-layer decoder on Pascal VOC (85.66 mIoU) with 72.5% fewer parameters.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.31481'
+  title: 'SwiftLoop: Selective Refinement for Adaptive Implicit Reasoning in Looped Transformers'
+  short: SwiftLoop
+  date: '2026-11-23'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.31481
+  tldr: SwiftLoop freezes latent positions selectively during looped-Transformer inference, with freezing policies
+    learned by hindsight supervision from K/V reusability and output impact, allocating computation across recurrent
+    depth and active width for implicit reasoning and recurrent prompt prefill.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.31094'
+  title: Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals
+  short: LoopRes
+  date: '2026-11-23'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.31094
+  tldr: LoopRes fine-tunes pretrained LLMs into loops whose layers attend to the outputs of the latest W loops through
+    loop-aware keys; across six LLMs up to 30B it improves Qwen3-1.7B-Base by 29.1% over SFT at 2x compute and scales
+    more steeply than SFT.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.31513'
+  title: 'How to build and train your recurrent-depth model: A fixed-point perspective'
+  short: Sparrow
+  date: '2026-11-23'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.31513
+  tldr: Shows that input injection in recurrent-depth models is Halpern iteration and that a slowly vanishing step
+    size converges with a backpropagation window polylogarithmic in depth for Lipschitz operators; derives weight
+    constraints for SwiGLU and an optimizer, Sparrow, as a drop-in replacement for Muon.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.31977'
+  title: 'Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth'
+  short: Dooop
+  date: '2026-11-24'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.31977
+  tldr: Distills a pretrained diffusion Transformer into a looped student initialized from its blocks, training
+    every loop's output toward the teacher as a fixed-point iteration so any loop count runs at test time; on SD3-medium
+    a student with about 37% of the parameters matches the teacher with two to four loops.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.32452'
+  title: 'The Teacher Is Already Inside: Self-Distilling Looped Language Models Beyond Their Last Loop'
+  short: ELPSD
+  date: '2026-11-24'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.32452
+  tldr: Self-distills a looped LM's last loop toward the next-token distribution extrapolated from its first through
+    last loop, computed by a frozen copy, with no reward or external teacher; on Ouro-1.4B-Thinking it raises average
+    math avg@8 from 61.15 to 63.69, ahead of GRPO.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.31939'
+  title: 'Beyond the Last Loop: Reinforcement Learning with a Teacher Extrapolated from the Model Itself'
+  short: ELGO
+  date: '2026-11-24'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.31939
+  tldr: Adds to GRPO a dense per-token distillation term toward the loop-extrapolated distribution of a periodically
+    refreshed anchor copy; on Ouro-1.4B-Thinking it raises average math avg@8 from 62.32 (GRPO) to 64.20, while
+    spreading the reward over loops falls below the base model.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.32175'
+  title: 'LoopFit: Retrofitting Pretrained Diffusion Transformers with Recurrent Refinement'
+  short: LoopFit
+  date: '2026-11-24'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.32175
+  tldr: Retrofits pretrained diffusion Transformers with recurrent block reuse inside each denoising step, modulating
+    attention inputs by each patch's change in the previous pass and upweighting persistent patch errors; across
+    12 visual puzzle settings it solves 89.8% of boards against 87.8% for the strongest baseline.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.34923'
+  title: Mixture-of-Loops Transformer
+  short: MoLT
+  date: '2026-11-25'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.34923
+    code: https://github.com/hustvl/MoLT
+  tldr: Passes keys and values as memory across loops (a residual variant and a restart-from-embeddings KV variant
+    with loop forcing for parallel training and single-traversal decoding beyond the trained loop horizon); in 400B-token
+    pretraining U-MoLT beats OLMo3 at 700M/1.5B dense and 3B MoE scales.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.34276'
+  title: 'Scaling Looped MoE Language Models under Matched Budgets: Information Flow and Parameter Allocation'
+  date: '2026-11-25'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.34276
+  tldr: Under iso-parameter and iso-FLOP budgets, looped MoE LMs with gated inner-loop updates and a cross-stage
+    residual work best with a single-pass core of 25-35% of the unrolled depth and the saved parameters moved into
+    routed experts; 69B and 51B models beat budget-matched non-recurrent baselines by 1.16 and 2.29 points.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.34492'
+  title: 'FlyingStart: Learned Cross-Token Warm Starts for Fixed-Point Decoding in Recurrent-Depth Language Models'
+  short: FlyingStart
+  date: '2026-11-25'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.34492
+  tldr: Warm-starts each token's fixed-point iteration from a closed-form linear map of the previous token's final
+    state while keeping the stopping rule; on Huginn-0125 it removes 14-19% of decoding layers at unchanged accuracy,
+    and a contraction analysis predicts the loops saved.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.36567'
+  title: 'Loo-P beyond Language: Scaling Looped Transformers with Structured Residuals'
+  short: Loo-P
+  date: '2026-11-26'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.36567
+  tldr: A pretraining recipe for looped Transformers with normalized module- and visit-wise residual coefficients
+    and optimizer scaling that transfer across recurrence counts; parameter sharing pays off more in 3D reconstruction
+    and image generation than in language pretraining, where the gap to untied layers narrows but does not close.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.36219'
+  title: 'Looped-WAM: Efficient Robotic Manipulation via Looped World Action Modeling'
+  short: Looped-WAM
+  date: '2026-11-26'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.36219
+  tldr: Builds a world action model for robot manipulation on a looped Transformer, matching larger models with
+    fewer parameters; adaptive recurrent depth at inference also reduces execution steps on LIBERO-Plus, RoboTwin
+    2.0 and real-robot tasks.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.38273'
+  title: Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting
+  short: Altum
+  date: '2026-11-27'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.38273
+  tldr: Past their trained depth, looped Transformers (Ouro) hesitate and answer worse; a frontier LLM agent inspects
+    the weights and writes a readout edit plus gain scaling without retraining, so the edited model scales better
+    with depth on held-out math (relative gain from 6% at three loops to 72% at sixteen).
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.37814'
+  title: Rectifying Latent Dynamics inside Looped Transformers
+  short: RLD
+  date: '2026-11-27'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.37814
+  tldr: Attributes overthinking in looped Transformers (accuracy peaks, then falls with more loops) to an oversized
+    first update and late drift, and adds a depth modulator, residual rectifier and update clipping (<5M parameters);
+    it keeps 95.2% of LoopVL's ChartQA score at twice the default depth, where the vanilla model loses 80.7%.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.37142'
+  title: Towards One-Loop Inference for Looped Language Models
+  date: '2026-11-27'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.37142
+  tldr: A lightweight predictor maps a looped LM's first-loop output to its final or penultimate state, recovering
+    many-loop behavior with one or two native loops; on Looped GPT-BERT, keeping the first and final loops lowers
+    WikiText-2 loss with about a fivefold forward speedup.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.39477'
+  title: 'MoTA: Moment-Tilted Attention for Looped Transformers'
+  short: MoTA
+  date: '2026-11-29'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.39477
+  tldr: Moment-Tilted Attention lets a looped Transformer's attention weights both retrieve content and write a
+    compact target for the next loop's read, by soft moment matching with a closed-form step; it improves pretraining
+    over standard looped Transformers at four model sizes.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.39287'
+  title: 'VeloLoop: Mixture-of-Loops Observation Encoders for Flow-Matching Manipulation Policies'
+  short: VeloLoop
+  date: '2026-11-29'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.39287
+  tldr: Uses a Mixture-of-Loops looped Transformer as the observation encoder of a flow-matching manipulation policy,
+    with an action loss after every loop; looping acts as a training-time regularizer (a parameter-matched non-looped
+    encoder overfits), and one loop matches three at inference.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.40948'
+  title: What Survives a Loop? A Shared Decision Model for Encoders and Decoders
+  date: '2026-11-30'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.40948
+  tldr: Looped Attention Residuals let each sublayer weight earlier outputs individually instead of reading one
+    accumulated state; with four passes on CommonsenseQA, these depth reads raise held-out accuracy by 10.23 points
+    for an encoder but only 0.96 for a decoder.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.19827'
+  title: When Does Reusing Layers Help Multimodal Embeddings?
+  date: '2026-11-15'
+  venue: arXiv
+  status: P
+  section: looped
+  links:
+    paper: https://arxiv.org/abs/2611.19827
+  tldr: Studies eleven loop designs for a vision-language embedding model and proves that an image placed before
+    the query stays query-independent under forward-only repeated layers; on MMEB-V2 a plain added loop loses 0.46
+    points, while a model pretrained with recurrence gains 4.23 over its loop-removed control.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: '2611.35712'
+  title: 'Looped Transformers: When Does Recurrence Pay Off?'
+  date: '2026-11-26'
+  venue: arXiv
+  status: P
+  section: surveys
+  links:
+    paper: https://arxiv.org/abs/2611.35712
+  tldr: Unified analysis of looped Transformers for language modeling and NLP along architecture, training and inference,
+    synthesizing when parameter sharing pays off under resource constraints and noting that fewer recurrent steps
+    do not always give practical efficiency gains; proposes a framework for selecting and evaluating looped models.
+  checked: 2026-12-01, AI-assisted screen of the abstract
+- id: doi-10.20944-preprints202610.1404.v1
+  title: 'Looped Language Models: A Survey and Meta-Analysis of Recurrent-Depth Transformers'
+  date: '2026-10-15'
+  venue: Preprints.org
+  status: P
+  section: surveys
+  links:
+    paper: https://doi.org/10.20944/preprints202610.1404.v1
+    project: https://arminazizi98.github.io/looped-lm-survey/
+  tldr: Survey and meta-analysis of looped (recurrent-depth) language models built on 557 core papers, with a prelude-core-coda
+    accounting of parameters, compute, memory and depth and empirical claims graded by comparison regime; recursive
+    reasoning models such as HRM and TRM form one subsection.
+  checked: 2026-12-01, AI-assisted screen of the abstract (Crossref, posted 2026-10-15) and the project page

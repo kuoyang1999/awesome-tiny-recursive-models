@@ -2,7 +2,7 @@
 # scripts/find_new.py starts its window three days before `searched_through`, so update this file at the
 # end of each complete manual pass (see MAINTAINING.md). A pass with failed or capped queries is recorded
 # with its failures; do not advance `searched_through` past a window that was not fully searched.
-searched_through: '2026-11-12'   # 2026-11-13 searched on 2026-11-16 but not counted: see that pass's limits
+searched_through: '2026-11-29'   # 2026-11-30 searched on 2026-12-01 but only partly announced: see that pass's limits
 passes:
   - date: '2026-10-12'
     note: initial knowledge-base harvest (arXiv query families and OpenReview term search); 2026-10-13 release
@@ -34,3 +34,15 @@ passes:
       - "quoted OpenReview phrases matched 97-100% of the records containing them in the knowledge base's 2026-10-12 OpenReview harvest; records that use none of the 15 phrases are not found"
       - "publisher-only papers without an arXiv or OpenReview record were not searched systematically"
     checked: 2026-11-16, AI-assisted search and screening
+  - date: '2026-12-01'
+    window: ['2026-11-09', '2026-11-30']
+    sources:
+      - "scripts/find_new.py (27 arXiv queries, 15 quoted OpenReview phrases), run locally on 2026-12-01 at 06:23 UTC from 2026-11-09: all 42 queries answered, none capped; 76 candidates (68 arXiv, 8 OpenReview), all screened"
+      - "weekly-candidates issues #5, #6 and #7 (runs of 2026-11-16, 11-23 and 11-30, all complete); their candidates are among the above"
+      - "arXiv rerun at 06:34 UTC with uncached responses for six core queries over submissions 2026-11-25..2026-12-01: no paper missing from the candidates or the catalog"
+      - "arXiv exact-title search and OpenReview phrase search for versions and venues of the added papers; Crossref for DOI-only records"
+    limits:
+      - "the 2026-12-01 01:00 UTC arXiv announcement covers submissions up to 2026-11-30 19:00 UTC, so 2026-11-30 is not counted in searched_through"
+      - "IEEE Xplore pages answered HTTP 202 with no content to automated requests and were not bypassed; two IEEE proceedings entries rest on their titles and Crossref records"
+      - "publisher-only papers without an arXiv or OpenReview record were not searched systematically"
+    checked: 2026-12-01, AI-assisted search and screening

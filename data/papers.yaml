@@ -1406,7 +1406,8 @@
     openreview: https://openreview.net/forum?id=FScvogJslA
     paper: https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Human-like_Abstract_Visual_Reasoning_via_Understanding_and_Solving_Reasoning_Loop_CVPR_2026_paper.html
   tldr: Proposes USRL, a 7M-parameter loop in which an Understanding Module refines rule representations and a Solving
-    Module refines a draft solution, with consistency-based adaptive halting.
+    Module refines a draft solution, with consistency-based adaptive halting; like TRM, it trains on the evaluation
+    tasks' demonstration pairs.
   short: USRL
 - id: openreview-mCm6MwKprF
   title: Implicit Rule Induction with Test-Time Task Embeddings in ARC-like Tasks
@@ -1424,13 +1425,12 @@
   date: '2026-10-03'
   venue: ICLR 2027 submission (desk rejected)
   status: P
-  section: applications
+  section: looped
   links:
     openreview: https://openreview.net/forum?id=oJ6wTTe7zz
   tldr: In a hierarchical loop with m low-level iterations, truncated backpropagation can give gradients nearly
     opposite to the full gradient in shrinking regions; restoring early contributions improves alignment on looped-Transformer
     checkpoints.
-  app: language
 - id: openreview-Sp9jcZDRoC
   title: 'Looping in Context: Node Classification with Looped Prior-Fitted Networks'
   date: '2026-10-03'
@@ -3778,14 +3778,16 @@
 - id: '2601.10679'
   title: Are Your Reasoning Models Reasoning or Guessing? A Mechanistic Analysis of Hierarchical Reasoning Models
   date: '2026-01-15'
-  venue: arXiv
-  status: P
+  venue: NeurIPS 2026
+  status: V
   section: depth
   links:
     paper: https://arxiv.org/abs/2601.10679
     code: https://github.com/renrua52/hrm-mechanistic-analysis
+    openreview: https://openreview.net/forum?id=GL0HgZuYCW
   tldr: 'Mechanistic HRM study: fails trivial puzzles via fixed-point violation, shows grokking-like steps and multiple
-    fixed points; Augmented HRM scales guesses via augmentation, perturbation, bootstrapping.'
+    fixed points; Augmented HRM scales guesses via augmentation, perturbation, bootstrapping. Published at NeurIPS
+    2026 as ''Does Every Reasoning Step Count? A Mechanistic Analysis of Hierarchical Reasoning Models''.'
   short: Augmented HRM
   must_read: true
 - id: '2601.10904'
@@ -3844,17 +3846,6 @@
   tldr: Proposes TR-LDM, a <=20M-parameter masked diffusion LM with TRM-style latent/answer recursion and optional
     deep supervision over denoising, with theory and a Sudoku-Extreme/Maze-Hard experimental plan.
   short: TR-LDM
-- id: openreview-JDJAKYF10o
-  title: In Benchmarks We Trust ... Or Not?
-  date: 2025-11
-  venue: EMNLP 2025
-  status: P
-  section: benchmarks
-  links:
-    openreview: https://openreview.net/forum?id=JDJAKYF10o
-    paper: https://aclanthology.org/2025.emnlp-main.1208/
-  tldr: Surveys NLP benchmarking issues and proposed fixes, proposes checklists for benchmark creation and usage,
-    and applies them to SuperGLUE, WinoGrande and ARC-AGI.
 - id: openreview-x9Lg771woB
   title: 'ArcMemo: Abstract Reasoning Composition with Lifelong LLM Memory'
   date: '2025-09-04'

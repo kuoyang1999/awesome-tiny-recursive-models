@@ -34,12 +34,12 @@
   system: WTA (train K=4)
   value: '96.9'
   metric: exact accuracy (%)
-  params: —
+  params: 7M
   protocol: single trajectory
   source_short: '2601.19085'
   source: https://arxiv.org/abs/2601.19085
   note: K=4 competing hypotheses during training only; one chain at inference, no
-    test-time augmentation; mean of 4 seeds
+    test-time augmentation; mean of 4 seeds on a random 38,400-puzzle test subset
 - benchmark: Sudoku-Extreme
   system: RSM
   value: '97.5'
@@ -64,6 +64,8 @@
   protocol: lattice + learned search
   source_short: '2605.08605'
   source: https://arxiv.org/abs/2605.08605
+  note: 'stochastic search: 64 chains per puzzle, round budget 1,000, a random symmetry
+    at every step; accuracy and soundness both 100; test-set size not stated'
 - benchmark: Sudoku-Extreme
   system: PTRM
   value: '98.75'
@@ -72,6 +74,9 @@
   protocol: multiple trajectories + selection/vote
   source_short: '2605.19943'
   source: https://arxiv.org/abs/2605.19943
+  note: 'best-Q@K: the rollout with the highest Q logit among K=100 noisy rollouts
+    of 64 supervision steps (6,400 per puzzle) on a TRM-MLP checkpoint, without retraining;
+    oracle pass@K 99.06; mean of three seeds; test-set size not restated'
 - benchmark: Sudoku-Extreme
   system: Guided exploration
   value: '98.0'
@@ -84,10 +89,12 @@
   system: FRM
   value: '99.5'
   metric: exact accuracy (%)
-  params: —
+  params: 7M
   protocol: not determined
   source_short: '2606.29150'
   source: https://arxiv.org/abs/2606.29150
+  note: 'peak: best sampler and NFE chosen on validation; fixed 1,000-puzzle subset
+    of the test split; three-seed mean 99.2 +/- 0.3'
 - benchmark: Sudoku-Extreme
   system: Diffusion curriculum
   value: '99.90'
@@ -96,6 +103,10 @@
   protocol: extended test-time depth
   source_short: '2609.01449'
   source: https://arxiv.org/abs/2609.01449
+  note: one stochastic rollout of K=10,000 steps at constant maximal corruption, no
+    candidate selection; inference noise level read off the test curves; Sudoku training-set
+    size not stated (the data section lists about 3.83M puzzles); test-set size not
+    stated
 - benchmark: Sudoku-Extreme
   system: Compact attention solver
   value: '99.62'
@@ -300,6 +311,8 @@
   protocol: test-time augmentation + vote
   source_short: '2506.21734'
   source: https://arxiv.org/abs/2506.21734
+  note: 'public evaluation set; ARC Prize''s verification on the 100-task semi-private
+    set: 32%'
 - benchmark: ARC-AGI-1
   system: TRM-Att
   value: '44.6'
@@ -308,6 +321,9 @@
   protocol: test-time augmentation + vote
   source_short: '2510.04871'
   source: https://arxiv.org/abs/2510.04871
+  note: 1,000 augmented views with voting; on the ARC Prize verification checkpoint,
+    Roye-Azar et al. (2512.11847) report 40.00 pass@1 with the vote, 29.25 with one
+    canonical view, and 0.00 with a blank or random puzzle ID
 - benchmark: ARC-AGI-1
   system: DIS-medium
   value: '40.0'
@@ -351,11 +367,13 @@
 - benchmark: ARC-AGI-1
   system: USRL
   value: '47.2'
-  metric: accuracy (%), definition not determined
+  metric: pass@2 (%)
   params: 7M
   protocol: not determined
   source_short: openreview:FScvogJslA
   source: https://openreview.net/forum?id=FScvogJslA
+  note: 2 answers per task; 47.2 at a fixed inference step, 47.0 with adaptive halting;
+    training data include the evaluation tasks' demonstration pairs
 - benchmark: ARC-AGI-1
   system: DRDM
   value: '50.5'
@@ -420,6 +438,8 @@
   protocol: test-time augmentation + vote
   source_short: '2506.21734'
   source: https://arxiv.org/abs/2506.21734
+  note: 'public evaluation set; ARC Prize''s verification on the semi-private set:
+    2%'
 - benchmark: ARC-AGI-2
   system: TRM-Att
   value: '7.8'
@@ -560,10 +580,12 @@
   system: GRAM (N=20)
   value: '96.1'
   metric: exact accuracy (%)
-  params: —
+  params: 10M
   protocol: multiple trajectories + selection/vote
   source_short: '2605.19376'
   source: https://arxiv.org/abs/2605.19376
+  note: 20 samples, majority vote, 16 iterations, mean of 3 seeds; 8.48 TFLOPs per
+    puzzle, against TRM run to 320 iterations at 8.19 TFLOPs and 92.1
 - benchmark: ARC-AGI-1
   system: GRAM
   value: '50.3'
@@ -604,6 +626,9 @@
   protocol: multiple trajectories + selection/vote
   source_short: '2605.21488'
   source: https://arxiv.org/abs/2605.21488
+  note: 128 stochastic restarts x 64 outer iterations (8,192 function evaluations
+    per puzzle; trained up to 16) on the full 422,786-puzzle test split; best checkpoint
+    observed during training; one trajectory at depth 16 gives 86.4
 - benchmark: Sudoku-Extreme
   system: NCA
   value: '92.7'
