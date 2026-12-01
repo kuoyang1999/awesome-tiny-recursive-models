@@ -70,7 +70,10 @@ Fix exported entries through `data/corrections.yaml`, never only in `papers.yaml
 each entry names the field values, the primary source, the evidence (page, table, or record field),
 and who checked it and when. `python scripts/apply_corrections.py` applies the ledger;
 `build_readme.py --check` fails while any recorded fix is missing. Versions of one study are merged
-with a `merges` entry: the alias disappears and its link is listed on the canonical entry.
+with a `merges` entry: the alias disappears and its link is listed on the canonical entry. An exported
+entry that falls outside the inclusion rules is dropped with a `removals` entry (`id`, `source`, `basis`,
+`checked`), which also drops its result rows; fixes already recorded for it stay in the ledger but are not
+applied. Hand-curated entries are simply deleted from `data/extra_papers.yaml`.
 
 Do not publicly link an anonymous submission to named authors. When an anonymous record and a named
 record are the same study and their titles differ, keep the named record, drop the anonymous one,
